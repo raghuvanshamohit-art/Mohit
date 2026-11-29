@@ -160,7 +160,7 @@ td .tag{font-family:var(--sans)}
   </header>
 
   <div class="banner" id="banner">
-    <span>📌 <b>28 Nov 2026</b> — quiet, flat week, <b>no stop-outs</b>. Equity ₹18.22 L (−10.7%). SAMBHV &amp; INDGN made new highs; the book keeps sorting — leaders firm, laggards drift. 23 holdings, 2 slots open. <b>TATVA &amp; MARKSANS ~2.3% above their stops</b> — one bad week from exiting. ₹20 L start + ₹20k/mo SIP, 4% each, 20% trailing stop. <b>Reset</b> starts empty.</span>
+    <span>📌 <b>29 Nov 2026</b> — screener breakouts returned; bought the top-RS name <b>EIMCOELECO</b> (Eimco Elecon, RS +61%) with available cash. 24 holdings; 1 slot left (₹2.5k cash — waits for the Dec SIP or a stop-out). Equity ₹18.22 L (−10.7%). ₹20 L start + ₹20k/mo SIP, 4% each, 20% trailing stop. <b>Reset</b> starts empty.</span>
     <div class="hspace"></div>
     <button class="btn" id="resetSample">Reset &amp; start empty</button>
   </div>
@@ -264,7 +264,7 @@ td .tag{font-family:var(--sans)}
 <script>
 (function(){
 "use strict";
-const KEY="cw2sigma_paper_v19";
+const KEY="cw2sigma_paper_v20";
 const $=s=>document.querySelector(s);
 const today=()=>new Date().toISOString().slice(0,10);
 const D=s=>new Date(s+"T00:00:00");
@@ -337,6 +337,12 @@ function currentWeekSeed(){
   buys4.forEach(([sym,ep,qty,np,pk])=>{ s.cash-=qty*ep; const hi=Math.max(ep,np,pk||0);
     s.positions.push({id:(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)),
       sym,date:WK4,entry:ep,qty,now:np,high:hi,stop:hi*(1-s.trailPct/100)});});
+  // NEW entry 29 Nov — top-RS breakout EIMCOELECO (RS +61%), sized to available cash (~3.6%); 1 slot left.
+  const WK5="2026-11-29";
+  const buys5=[["EIMCOELECO",2647.50,25]];   // [symbol, entry, qty]
+  buys5.forEach(([sym,ep,qty])=>{ s.cash-=qty*ep;
+    s.positions.push({id:(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)),
+      sym,date:WK5,entry:ep,qty,now:ep,high:ep,stop:ep*(1-s.trailPct/100)});});
   // weekly equity history (… 23 Oct -12% (6 stops) · 30 Oct recovery · 6 Nov no stops, +Nov SIP)
   s.equity=[{date:"2026-09-21",eq:2000000},{date:"2026-09-25",eq:2011112},{date:"2026-10-02",eq:1972825},{date:"2026-10-06",eq:2014519},{date:"2026-10-09",eq:1946678},{date:"2026-10-16",eq:1952477},{date:"2026-10-23",eq:1773914},{date:"2026-10-30",eq:1820529},{date:"2026-11-06",eq:1856864},{date:"2026-11-13",eq:1851124},{date:"2026-11-24",eq:1824664},{date:ASOF,eq:1821765}];
   return s;
