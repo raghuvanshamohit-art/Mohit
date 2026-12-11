@@ -160,7 +160,7 @@ td .tag{font-family:var(--sans)}
   </header>
 
   <div class="banner" id="banner">
-    <span>📌 <b>7 Dec 2026 — book recovering</b>: SHREEPUSHK stopped out (−23%) but equity rose to ₹18.58 L (−9.8%) as winners rallied — SAMBHV +22%, UNITEDPOLY +18%, INDGN/KDDL/PGIL new highs, and TATVA bounced off its stop. EIMCOELECO +6.5% in week 1. Dec SIP added. 23 holdings, 2 slots (₹78k cash). ₹20 L start + ₹20k/mo SIP, 4% each, 20% trailing stop. <b>Reset</b> starts empty.</span>
+    <span>📌 <b>11 Dec 2026</b> — 2 stop-outs (RUBYMILLS −21%, SOMANYCERA −16%); equity ₹18.43 L (−10.5%). Winners firm — UNITEDPOLY +23%, SAMBHV +20%, PGIL +18%, INDGN/LUMAXTECH new highs. 21 holdings; <b>4 slots open with ₹2.07 L cash</b> ready to deploy. ₹20 L start + ₹20k/mo SIP, 4% each, 20% trailing stop. <b>Reset</b> starts empty.</span>
     <div class="hspace"></div>
     <button class="btn" id="resetSample">Reset &amp; start empty</button>
   </div>
@@ -264,7 +264,7 @@ td .tag{font-family:var(--sans)}
 <script>
 (function(){
 "use strict";
-const KEY="cw2sigma_paper_v21";
+const KEY="cw2sigma_paper_v22";
 const $=s=>document.querySelector(s);
 const today=()=>new Date().toISOString().slice(0,10);
 const D=s=>new Date(s+"T00:00:00");
@@ -277,15 +277,14 @@ function fresh(cap){return {capital:cap||2000000, start:today(), sizePct:4, trai
 function currentWeekSeed(){
   const s=fresh(2000000); s.sample=true;
   const START="2026-09-21";   // entry week
-  const ASOF ="2026-12-07";   // latest price update
+  const ASOF ="2026-12-11";   // latest price update
   s.start=START;
   // [symbol, entry price, latest price, running weekly-high(optional)] — 4% each, 20% ratcheting trail.
-  // Closed: TALBROAUTO,QPOWER,GNFC,ACE,STEL,OPTIEMUS(1st),ROLEXRINGS,MVGJL,SPLPETRO,E2E,PASHUPATI,SHREEPUSHK.
+  // 14 closed to date (incl. 11 Dec: SOMANYCERA, RUBYMILLS).
   const picks=[
-    ["UNITEDPOLY",44.75,52.67,54.27], ["TATVA",1744.7,1758.5,1944.0], ["VIJAYA",1560.6,1623.3],
-    ["INDGN",596.15,692.95], ["SURAKSHA",350.75,290.65], ["SAMBHV",152.13,185.01],
-    ["TI",580.20,562.90,581.70], ["GUFICBIO",438.15,426.95,473.05], ["SOMANYCERA",587.05,536.15,625.00],
-    ["LUMAXTECH",2073.0,2336.1]];
+    ["UNITEDPOLY",44.75,55.10], ["TATVA",1744.7,1666.3,1944.0], ["VIJAYA",1560.6,1611.6,1623.3],
+    ["INDGN",596.15,696.65], ["SURAKSHA",350.75,283.65], ["SAMBHV",152.13,181.89,185.01],
+    ["TI",580.20,557.00,581.70], ["GUFICBIO",438.15,407.50,473.05], ["LUMAXTECH",2073.0,2399.6]];
   picks.forEach(([sym,ep,np,pk])=>{const qty=Math.floor(0.04*s.capital/ep); if(qty<=0)return;
     s.cash-=qty*ep; const hi=Math.max(ep,np,pk||0);
     s.positions.push({id:(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)),
@@ -295,8 +294,8 @@ function currentWeekSeed(){
   const NEW="2026-09-25";
   // [symbol, entry, qty, latest price, running weekly-high(optional)]
   const adds=[
-    ["MARKSANS",336.95,238,279.40], ["KDDL",4033.40,19,4633.1], ["PGIL",1329.10,60,1536.3],
-    ["TCPLPACK",4103.80,19,4431.1,4481.5], ["GNA",617.65,130,536.40]];
+    ["MARKSANS",336.95,238,289.25], ["KDDL",4033.40,19,4433.0,4633.1], ["PGIL",1329.10,60,1565.4],
+    ["TCPLPACK",4103.80,19,4351.6,4481.5], ["GNA",617.65,130,527.40]];
   adds.forEach(([sym,ep,qty,np,pk])=>{ s.cash-=qty*ep; const hi=Math.max(ep,np,pk||0);
     s.positions.push({id:(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)),
       sym,date:NEW,entry:ep,qty,now:np,high:hi,stop:hi*(1-s.trailPct/100)});});
@@ -313,39 +312,41 @@ function currentWeekSeed(){
     ["SPLPETRO","2026-09-21","2026-10-30",868.00,678.30,92],
     ["E2E","2026-09-25","2026-10-30",652.15,520.40,123],
     ["PASHUPATI","2026-10-23","2026-11-13",104.31,35.10,680],
-    ["SHREEPUSHK","2026-10-30","2026-12-07",602.60,463.00,120]];
+    ["SHREEPUSHK","2026-10-30","2026-12-07",602.60,463.00,120],
+    ["SOMANYCERA","2026-09-21","2026-12-11",587.05,495.35,136],
+    ["RUBYMILLS","2026-10-16","2026-12-11",515.95,408.25,151]];
   closedTrades.forEach(([sym,d1,d2,ep,xp,qty])=>{ s.cash+=(xp-ep)*qty;
     s.closed.push({sym,date:d1,exitDate:d2,entry:ep,exit:xp,qty,ret:xp/ep-1,pnl:(xp-ep)*qty,
       weeks:Math.max(0,Math.round((D(d2)-D(d1))/6048e5))});});
   // NEW entry 16 Oct — refilled the open slot with the top-RS screener breakout (RS +132%)
   const WK2="2026-10-16";
-  const newbuys=[["RUBYMILLS",515.95,151,422.05]];   // [symbol, entry, qty, latest]
+  const newbuys=[];   // RUBYMILLS stopped out 11 Dec → moved to closed
   newbuys.forEach(([sym,ep,qty,np])=>{ s.cash-=qty*ep; const hi=Math.max(ep,np);
     s.positions.push({id:(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)),
       sym,date:WK2,entry:ep,qty,now:np,high:hi,stop:hi*(1-s.trailPct/100)});});
   // NEW entries 23 Oct — only 2 breakouts passed the screen in the downturn; both RS>0.2, bought.
   // 4 slots stay in cash (no more qualifying breakouts). [symbol, entry, qty]
   const WK3="2026-10-23";
-  const buys3=[["MAHASTEEL",1473.50,48,1231.3,1511.0]];
+  const buys3=[["MAHASTEEL",1473.50,48,1252.2,1511.0]];
   buys3.forEach(([sym,ep,qty,np,pk])=>{ s.cash-=qty*ep; const hi=Math.max(ep,np,pk||0);
     s.positions.push({id:(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)),
       sym,date:WK3,entry:ep,qty,now:np,high:hi,stop:hi*(1-s.trailPct/100)});});
   // NEW entries 30 Oct — market stabilising; 6 top-RS breakouts bought (OPTIEMUS is a re-entry).
   // [symbol, entry, qty]  (1 slot stays in cash — not enough left for a 7th)
   const WK4="2026-10-30";
-  const buys4=[["OPTIEMUS",789.45,92,774.85,813.60],["KRISHANA",228.55,318,246.56,248.00],["YUKEN",1155.60,63,1043.50],
-    ["ORIENTHOT",160.00,455,179.00,180.04],["KINGFA",6700.00,10,6012.00]];
+  const buys4=[["OPTIEMUS",789.45,92,739.05,813.60],["KRISHANA",228.55,318,248.28],["YUKEN",1155.60,63,1012.60],
+    ["ORIENTHOT",160.00,455,183.42],["KINGFA",6700.00,10,6148.50]];
   buys4.forEach(([sym,ep,qty,np,pk])=>{ s.cash-=qty*ep; const hi=Math.max(ep,np,pk||0);
     s.positions.push({id:(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)),
       sym,date:WK4,entry:ep,qty,now:np,high:hi,stop:hi*(1-s.trailPct/100)});});
   // NEW entry 29 Nov — top-RS breakout EIMCOELECO (RS +61%), sized to available cash (~3.6%); 1 slot left.
   const WK5="2026-11-29";
-  const buys5=[["EIMCOELECO",2647.50,25,2819.4]];   // [symbol, entry, qty, latest]
+  const buys5=[["EIMCOELECO",2647.50,25,2861.6]];   // [symbol, entry, qty, latest]
   buys5.forEach(([sym,ep,qty,np])=>{ s.cash-=qty*ep; const hi=Math.max(ep,np);
     s.positions.push({id:(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)),
       sym,date:WK5,entry:ep,qty,now:np,high:hi,stop:hi*(1-s.trailPct/100)});});
   // weekly equity history (… 23 Oct -12% (6 stops) · 30 Oct recovery · 6 Nov no stops, +Nov SIP)
-  s.equity=[{date:"2026-09-21",eq:2000000},{date:"2026-09-25",eq:2011112},{date:"2026-10-02",eq:1972825},{date:"2026-10-06",eq:2014519},{date:"2026-10-09",eq:1946678},{date:"2026-10-16",eq:1952477},{date:"2026-10-23",eq:1773914},{date:"2026-10-30",eq:1820529},{date:"2026-11-06",eq:1856864},{date:"2026-11-13",eq:1851124},{date:"2026-11-24",eq:1824664},{date:"2026-11-28",eq:1821765},{date:ASOF,eq:1857800}];
+  s.equity=[{date:"2026-09-21",eq:2000000},{date:"2026-09-25",eq:2011112},{date:"2026-10-02",eq:1972825},{date:"2026-10-06",eq:2014519},{date:"2026-10-09",eq:1946678},{date:"2026-10-16",eq:1952477},{date:"2026-10-23",eq:1773914},{date:"2026-10-30",eq:1820529},{date:"2026-11-06",eq:1856864},{date:"2026-11-13",eq:1851124},{date:"2026-11-24",eq:1824664},{date:"2026-11-28",eq:1821765},{date:"2026-12-07",eq:1857800},{date:ASOF,eq:1843439}];
   return s;
 }
 function equityOf(st){let mv=0; st.positions.forEach(p=>mv+=p.qty*p.now); return st.cash+mv;}
