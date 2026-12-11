@@ -160,7 +160,7 @@ td .tag{font-family:var(--sans)}
   </header>
 
   <div class="banner" id="banner">
-    <span>📌 <b>11 Dec 2026</b> — 2 stop-outs (RUBYMILLS −21%, SOMANYCERA −16%); equity ₹18.43 L (−10.5%). Winners firm — UNITEDPOLY +23%, SAMBHV +20%, PGIL +18%, INDGN/LUMAXTECH new highs. 21 holdings; <b>4 slots open with ₹2.07 L cash</b> ready to deploy. ₹20 L start + ₹20k/mo SIP, 4% each, 20% trailing stop. <b>Reset</b> starts empty.</span>
+    <span>📌 <b>11 Dec 2026</b> — 2 stop-outs (RUBYMILLS, SOMANYCERA), then deployed the ₹2.07 L dry powder into <b>3 top-RS breakouts: NRL (+153%!), GHCLTEXTIL, BIL</b>. Back to <b>24 holdings</b>, 1 slot left. Equity ₹18.43 L (−10.5%); winners firm (UNITEDPOLY +23%, SAMBHV +20%, PGIL +18%). ₹20 L start + ₹20k/mo SIP, 4% each, 20% trailing stop. <b>Reset</b> starts empty.</span>
     <div class="hspace"></div>
     <button class="btn" id="resetSample">Reset &amp; start empty</button>
   </div>
@@ -264,7 +264,7 @@ td .tag{font-family:var(--sans)}
 <script>
 (function(){
 "use strict";
-const KEY="cw2sigma_paper_v22";
+const KEY="cw2sigma_paper_v23";
 const $=s=>document.querySelector(s);
 const today=()=>new Date().toISOString().slice(0,10);
 const D=s=>new Date(s+"T00:00:00");
@@ -345,6 +345,12 @@ function currentWeekSeed(){
   buys5.forEach(([sym,ep,qty,np])=>{ s.cash-=qty*ep; const hi=Math.max(ep,np);
     s.positions.push({id:(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)),
       sym,date:WK5,entry:ep,qty,now:np,high:hi,stop:hi*(1-s.trailPct/100)});});
+  // NEW entries 11 Dec — deployed the Rs 2.07 L dry powder into 3 top-RS breakouts (1 slot left).
+  const WK6="2026-12-11";
+  const buys6=[["NRL",211.36,348],["GHCLTEXTIL",159.32,462],["BIL",1123.40,53]];  // [symbol, entry, qty]
+  buys6.forEach(([sym,ep,qty])=>{ s.cash-=qty*ep;
+    s.positions.push({id:(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)),
+      sym,date:WK6,entry:ep,qty,now:ep,high:ep,stop:ep*(1-s.trailPct/100)});});
   // weekly equity history (… 23 Oct -12% (6 stops) · 30 Oct recovery · 6 Nov no stops, +Nov SIP)
   s.equity=[{date:"2026-09-21",eq:2000000},{date:"2026-09-25",eq:2011112},{date:"2026-10-02",eq:1972825},{date:"2026-10-06",eq:2014519},{date:"2026-10-09",eq:1946678},{date:"2026-10-16",eq:1952477},{date:"2026-10-23",eq:1773914},{date:"2026-10-30",eq:1820529},{date:"2026-11-06",eq:1856864},{date:"2026-11-13",eq:1851124},{date:"2026-11-24",eq:1824664},{date:"2026-11-28",eq:1821765},{date:"2026-12-07",eq:1857800},{date:ASOF,eq:1843439}];
   return s;
